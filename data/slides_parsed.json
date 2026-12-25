@@ -1,0 +1,312 @@
+[
+  {
+    "title": "Slide 1  —  Title",
+    "sections": {
+      "on_slide": [
+        "Dell Technologies: Two Supply Chains, Two Memory Markets",
+        "Allocation, procurement and network design under the 2026 DRAM shortage",
+        "Sachin Kansal · Harshit Arora · Koushik Gadeshana  —  PGDM (Operations) 2025–27",
+        "Supply Chain Modelling · Prof. Dr. Mrinalini Shah · IMT Ghaziabad"
+      ],
+      "show": [
+        "Nothing but the title. Optionally the Log-Hub map faded behind it."
+      ],
+      "say": [
+        "One sentence only: ‘Our argument is that Dell does not have one memory problem in 2026 — it has two, and they need different instruments.’ Then move on. Do not spend a minute on a title slide."
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 2  —  Dell in FY26, and what broke",
+    "sections": {
+      "on_slide": [
+        "Record revenue $113.5bn, up 19%",
+        "ISG $60.8bn, up 40% — AI-optimised servers $24.7bn inside it",
+        "Orders booked >$64bn; shipped >$25bn; backlog entering FY27 $43bn",
+        "CSG $51.0bn, up only 5%, operating income down",
+        "Gross margin 20.0%, down from 22.2%"
+      ],
+      "show": [
+        "A two-bar chart: ISG +40% against CSG +5%. Put the gross-margin line (22.2% → 20.0%) across it."
+      ],
+      "say": [
+        "The point of this slide is the divergence, not the records. Revenue rose 19% and gross margin fell 2.2 points in the same year. Growth and profitability moved in opposite directions. Part of that is mix — AI servers carry a lower margin than the corporate average — and part of it is the cost of memory, which is what the rest of the presentation is about. [1]"
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 3  —  Two memory markets, not one",
+    "sections": {
+      "on_slide": [
+        "Server RDIMM and client DDR5 are separate contract markets, separately priced, not substitutable",
+        "Server side — a QUANTITY problem: RDIMM bit supply growing only 15–20% a year against far faster demand. Gigabytes must be rationed",
+        "Client side — a PRICE problem: PCs are freely supplied. The memory inside them has risen so far that cheap machines stop being worth building",
+        "One is an allocation problem. The other is a margin problem. Different instruments"
+      ],
+      "show": [
+        "A simple two-column diagram: RDIMM | DDR5, with ‘rationed’ under one and ‘repriced’ under the other. Resist the urge to decorate it."
+      ],
+      "say": [
+        "This is the slide the whole project turns on. Almost every write-up of the 2026 shortage treats memory as one pool and concludes ‘Dell is short of memory’. That is wrong on the PC side. Nobody reports Dell being unable to buy client DRAM — what is reported is that entry-level machines have stopped being profitable. Using a rationing model there gives you a confident answer to a question nobody asked. [8] [7]"
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 4  —  How the model is built",
+    "sections": {
+      "on_slide": [
+        "Fourteen linked sheets, one workbook, every input traceable",
+        "Part A — demand and allocation: forecasting, backlog conversion, PC tier viability, RDIMM allocation",
+        "Part B — procurement: newsvendor, EOQ with planned backlog, joint ordering, safety stock",
+        "Part C — network: tariffs, mode choice, transportation LP, mixed-integer facility location",
+        "Objective differs by part, because the binding constraint differs"
+      ],
+      "show": [
+        "The decision-hierarchy table from Section 3 of the report: Sheet | Question | Decision variable | Binding constraint."
+      ],
+      "say": [
+        "Be explicit that the objective is not the same everywhere. Individual sheets minimise cost with output held fixed; the allocation sheet maximises contribution; the forecasting sheets are projections, not optimisations. A grader who sees fourteen sheets will ask whether they hang together — this slide is the answer."
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 5  —  Server side: who gets the memory",
+    "sections": {
+      "on_slide": [
+        "AI servers consume roughly a fifth of Dell’s RDIMM at current volumes",
+        "Holding the enterprise server line at full supply, the memory left over supports AI growth of 84.6%",
+        "The backlog — $43bn against $25bn shipped — implies demand about 72% above the current shipment rate",
+        "Headroom: 12.6 percentage points"
+      ],
+      "show": [
+        "A single gauge or bar: 72% demanded against an 84.6% ceiling. One number, big."
+      ],
+      "say": [
+        "This is a threshold, not a forecast. Dell is not yet rationing memory away from its traditional enterprise customers — but on the backlog it is inside thirteen points of doing so. That makes 84.6% an operating metric management can watch quarterly rather than discover after the fact. Be honest that the level depends on estimated selling prices; the threshold does not."
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 6  —  PC side: the test that could have failed",
+    "sections": {
+      "on_slide": [
+        "One cost shock, passed through one tier-elasticity ladder",
+        "Business PCs: model −4.6% against published −5.0%",
+        "Consumer: model −10.8% against published −9.5%",
+        "Sub-$500: model −18.0% against published −18.7%",
+        "Three published declines reproduced within 1.3 points"
+      ],
+      "show": [
+        "A paired bar chart — model against published, three pairs. Label the gap on each pair."
+      ],
+      "say": [
+        "This is the strongest claim we make, because it is the only one that could have failed. We did not fit three parameters to three outcomes; we applied one cost shock and one elasticity ladder and let the three numbers fall out. That they land within 1.3 points establishes the mechanism: the collapse in cheap PCs is a fixed dollar increase eating a thin margin whole, not an inability to obtain memory. Everything after this slide depends on that mechanism being validated. [6] [7]"
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 7  —  How much further can memory rise",
+    "sections": {
+      "on_slide": [
+        "Client DDR5 today: roughly $12 per GB",
+        "Commercial 32 GB machines break even at $34.18/GB — 179% of headroom",
+        "Consumer mainstream 16 GB: $30.18/GB — 146%",
+        "Entry-level sub-$500 16 GB: $18.18/GB — 48%",
+        "The entry tier is the thin-margin tier. It dies first, and it dies soon"
+      ],
+      "show": [
+        "A horizontal bar per tier from $12 to its breakeven, with a vertical line at today’s price."
+      ],
+      "say": [
+        "The asymmetry is the finding. A fixed dollar increase in memory cost is trivial against a commercial machine’s margin and fatal against an entry machine’s. That is why the sub-$500 tier fell 18.7% while business machines fell 5%. It also tells Dell where to stop: not which products to ration, but which products to stop making."
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 8  —  Procurement: the buy-ahead rule",
+    "sections": {
+      "on_slide": [
+        "Forward-buying pays when the expected price rise beats the cost of carrying a kit for a quarter",
+        "Breakeven: about 3.1% per quarter — and almost independent of the memory price, because storage is small next to capital",
+        "TrendForce forecasts server DRAM up 13–18% in Q3 CY26",
+        "The hurdle is cleared roughly five times over",
+        "Joint ordering across three components on one clock saves about 30% of combined ordering and holding cost"
+      ],
+      "show": [
+        "Two numbers side by side: 3.1% hurdle, 13–18% forecast. Nothing else."
+      ],
+      "say": [
+        "Both sides of this test are published, which is why it is the most decision-relevant result in the deck. It is also a standing rule rather than a one-off: any credible price forecast currently clears it several times. If asked about the newsvendor — our first version costed a leftover PC at its holding cost, which is wrong. The real cost of an unsold machine is the margin you never earned on it, so the overage cost is opportunity cost, and correcting that moved the optimal order quantity materially. [8]"
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 9  —  Inventory: pooling, honestly",
+    "sections": {
+      "on_slide": [
+        "Pooling regional safety stock into one buffer cuts it by about 40% under independent demand",
+        "At a pairwise correlation of 0.3 the benefit falls to about 27%",
+        "The 2026 shock is global — a worldwide memory price, not regional conditions",
+        "So the correct assumption is high correlation, and the textbook square-root benefit overstates what Dell would actually capture",
+        "Safety stock is modelled for the PC chain only — the AI line holds none"
+      ],
+      "show": [
+        "The pooling benefit as a curve against correlation, with a marker where Dell plausibly sits."
+      ],
+      "say": [
+        "Two things to land here. First, we are arguing against our own result — the square-root law gives a flattering 40% and we are saying Dell will not get it, and Section 4.3 is the evidence, because one common cost shock moved every tier and every region together. Second, the AI line is deliberately excluded: every unit is built against a signed order from a named customer, so there is no within-lead-time demand uncertainty to buffer. The uncertainty there is cancellation, which is a hazard, not a variance."
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 10  —  Tariffs on an inflating base",
+    "sections": {
+      "on_slide": [
+        "An ad-valorem duty is levied on the value of the finished good",
+        "So every dollar of DRAM inflation raises the duty payable on a China-assembled machine — with no change in tariff policy",
+        "The effect scales with how much memory the product carries",
+        "On a GPU-dense AI rack, memory + storage + chassis is roughly 12% of cost — accelerators dominate",
+        "On a memory-heavy conventional server it is far higher: 32 DIMM slots, up to 4 TB of RDIMM"
+      ],
+      "show": [
+        "A small schematic: product value → duty base → duty, with the memory block growing."
+      ],
+      "say": [
+        "This is a mechanism almost nobody models, and it is worth thirty seconds. The interesting twist is that it bites hardest where you would not expect — not on the AI racks, where the GPUs swamp everything, but on the conventional servers, where the DIMMs are a large share of the value. We had this wrong in an earlier draft: we asserted memory was about a third of an AI server with no source behind it. [11] [12]"
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 11  —  The network: three sites of sixteen",
+    "sections": {
+      "on_slide": [
+        "Mixed-integer programme: 16 real manufacturing sites, 6 demand regions",
+        "112 variables — 96 shipment quantities and 16 binary open/close decisions",
+        "Optimum opens three: one United States, one Mexico, one Vietnam",
+        "Total about $260 million per quarter",
+        "Not one of the four Chinese sites opens, despite China holding the largest block of capacity"
+      ],
+      "show": [
+        "The solved network table, or jump straight to the map on slide 12 and use this slide for the formulation."
+      ],
+      "say": [
+        "Say clearly that this runs in Excel Solver, in the workbook, in front of you — sheet 14_NetworkSolver. The distance matrix is live haversine formulas, the landed cost is a visible build-up, and pressing Solve re-derives the answer rather than displaying a stored one. That is the difference between a result and an assertion, and it is why we did not simply quote an external optimiser."
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 12  —  The map",
+    "sections": {
+      "on_slide": [
+        "Three opened plants: Franklin (US), Juárez (Mexico), Vinh Phuc (Vietnam)",
+        "Six demand regions: US East, US West, EMEA Central, India NCR, APJ North, LatAm",
+        "Seven lanes, split by mode — road within North America, ocean elsewhere",
+        "Thirteen candidate sites the optimiser rejected, shown greyed",
+        "Rendered in Log-Hub Supply Chain Map from the Solver output"
+      ],
+      "show": [
+        "The Log-Hub Relations map full-bleed. If there is room, the Locations map (all 22 points) beside it."
+      ],
+      "say": [
+        "Be precise about the division of labour if asked: Log-Hub is doing the cartography, not the optimisation. The three sites and seven lanes come from our Solver model; the map is the presentation layer. We did try Log-Hub’s Network Design Plus optimiser first and it failed server-side with no diagnostic, which is recorded in the appendix rather than hidden."
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 13  —  Ten points, not ninety-five",
+    "sections": {
+      "on_slide": [
+        "Our first version used a 145% China tariff. That was the April 2025 peak and no longer exists",
+        "The Supreme Court held on 20 February 2026 that IEEPA confers no tariff power; collection stopped 24 February",
+        "What remains is Section 301, a 12.5% forced-labour tariff from July 2026, Section 232 and MFN",
+        "Verified effective rate on Chinese goods: close to 30%. Breakeven for the network result: about 20%",
+        "The conclusion holds from 25% to 145% — but on ten points of margin, not ninety-five"
+      ],
+      "show": [
+        "The sensitivity table: tariff rate | sites opened | Chinese sites opened | total cost."
+      ],
+      "say": [
+        "This is the most intellectually honest slide in the deck, so give it time. The correction did not change the answer, but it changed how much confidence the answer deserves. And the truce holding the current rate expires on 10 November 2026. A ten-point de-escalation does not merely narrow the case for the Mexico and Vietnam build-out — it reverses it. This is the one conclusion we would tell management to re-run rather than file. [13] [14] [15]"
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 14  —  What we got wrong",
+    "sections": {
+      "on_slide": [
+        "Newsvendor overage cost was the holding cost. It should be the margin never earned — corrected",
+        "The 145% tariff was two years stale — corrected, and the conclusion re-tested across the range",
+        "Q1 DRAM price move was quoted at 90–95%. The source says 93–98% — corrected",
+        "‘Memory is a third of an AI server’ had no source behind it — replaced with a sourced 12% for GPU racks",
+        "An air-freight recommendation turned out to be an artefact of a parameter we invented — reversed to all-ocean"
+      ],
+      "show": [
+        "Plain text. No graphics. Five lines, black on white."
+      ],
+      "say": [
+        "Do not skip this slide and do not apologise through it. Every one of these was caught by checking our own work against the source, and the two that mattered — the newsvendor and the tariff — changed a recommendation. A model whose errors are listed is more trustworthy than one whose errors are not, and the examiner knows that."
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 15  —  What Dell should do",
+    "sections": {
+      "on_slide": [
+        "Watch 84.6%. The AI line’s growth rate against that ceiling is when enterprise customers start being rationed — a quarterly metric, not a post-mortem",
+        "Adopt the 3.1%-per-quarter forward-buy rule as standing procurement policy. Every credible forecast clears it several times",
+        "Treat 20% as a network-planning trigger. Below it, Chinese capacity re-enters the optimal network and the Mexico–Vietnam build-out is over-committed",
+        "Stop defending the sub-$500 tier. At 48% of headroom it is the first casualty of the next contract-price rise",
+        "Price the backlog queue, not the headline: convert promises into deposits or take-or-pay terms"
+      ],
+      "show": [
+        "Five lines, each with the number bolded. This is the slide people photograph."
+      ],
+      "say": [
+        "Close on the fact that each of these is a number rather than an intention. Every one is falsifiable and every one has a threshold attached, which is the difference between a recommendation and an opinion."
+      ]
+    },
+    "cur_sec": "say"
+  },
+  {
+    "title": "Slide 16  —  Limitations and sources",
+    "sections": {
+      "on_slide": [
+        "Dell does not disclose unit volumes — every per-unit selling price in the model is an estimate, and is labelled as one",
+        "The direction of every result rests on sourced data. The level of any dollar answer inherits those estimates",
+        "The two results that need no estimated price at all: the forward-buy test and the tariff breakeven",
+        "A site is modelled as one open/close decision. Real capacity is added in lines and shifts",
+        "Sixteen sources, each re-opened and re-verified on 22 September 2026. Three figures were corrected as a result"
+      ],
+      "show": [
+        "The source-verification table from the back of the report, or just its header and a count."
+      ],
+      "say": [
+        "End here rather than on a thank-you slide. The provenance section is the part of the report we would point a sceptical reader to first: every input is classified as sourced, derived or assumed, and where something is assumed we say why and report the sensitivity instead of the point estimate.",
+        "If you only have eight minutes",
+        "Cut slides 4, 9, 12 and 16. Compress 2 and 3 onto one slide. The argument survives on 3, 5, 6, 7, 11, 13, 14, 15 — thesis, both halves of the evidence, the network, the sensitivity, the corrections, the recommendations.",
+        "The three questions you will be asked",
+        "“Why two markets rather than one pool?”",
+        "Because they are separately priced contract markets with no substitutability, and because the evidence differs: on the server side the binding report is a supply-growth figure of 15–20%, on the client side it is that entry-level machines became commercially unviable. Nobody reports Dell unable to buy client DRAM.",
+        "“Where do your selling prices come from?”",
+        "They are estimates, and Section 7 says so explicitly. Dell does not publish unit volumes. Every result that depends on them is flagged, and the two results we lean on hardest — the forward-buy test and the tariff breakeven — need no price estimate at all.",
+        "“Why not just use the network-design software?”",
+        "We tried. Log-Hub’s Network Design Plus failed server-side with no diagnostic across several attempts, and its input schema has mandatory columns the template does not document. So we formulated the mixed-integer programme ourselves and solved it in Excel Solver, where every constraint is a visible cell and the answer can be re-derived in front of you. We then used Log-Hub’s Supply Chain Map to render the result, which is what that application is actually for."
+      ]
+    },
+    "cur_sec": "say"
+  }
+]

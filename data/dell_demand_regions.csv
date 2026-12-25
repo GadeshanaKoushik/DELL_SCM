@@ -1,0 +1,7 @@
+name,country,latitude,longitude,demand_k_units_yr
+US East,USA,39.9526,-75.1652,260
+US West,USA,34.0522,-118.2437,180
+EMEA Central,Germany,50.1109,8.6821,200
+India NCR,India,28.6139,77.2090,90
+APJ North,Japan,35.6762,139.6903,110
+LatAm,Brazil,-23.5505,-46.6333,60

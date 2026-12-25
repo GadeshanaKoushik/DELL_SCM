@@ -1,0 +1,256 @@
+<title>Dell Network Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#e9ecf1; --panel:#f7f8fa; --canvas:#dde3ec; --line:#c3cbd8;
+  --ink:#14161a; --ink-2:#4d5665; --ink-3:#78818f;
+  --open:#0f8f63; --open-ink:#0b6d4c;
+  --demand:#d9541f;
+  --c1:#cbd9ee; --c2:#93b4dc; --c3:#5c8cc6; --c4:#32619e; --c5:#1a3661;
+  --grat:#cdd5e0;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#121419; --panel:#191c22; --canvas:#1b1f27; --line:#2f3642;
+  --ink:#eef0f4; --ink-2:#a8b2c0; --ink-3:#77818f;
+  --open:#2ac98f; --open-ink:#5fdcab;
+  --demand:#f2743f;
+  --c1:#8fb0d8; --c2:#6b93c8; --c3:#4c78b6; --c4:#35619c; --c5:#274a7d;
+  --grat:#2a313c;
+}}
+:root[data-theme="dark"]{
+  --ground:#121419; --panel:#191c22; --canvas:#1b1f27; --line:#2f3642;
+  --ink:#eef0f4; --ink-2:#a8b2c0; --ink-3:#77818f;
+  --open:#2ac98f; --open-ink:#5fdcab;
+  --demand:#f2743f;
+  --c1:#8fb0d8; --c2:#6b93c8; --c3:#4c78b6; --c4:#35619c; --c5:#274a7d;
+  --grat:#2a313c;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);
+  font-family:"Source Sans 3",-apple-system,Segoe UI,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 40px}
+h1{font-family:Archivo,Segoe UI,sans-serif;font-weight:700;font-size:clamp(26px,4.2vw,40px);
+  line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.kicker{font-family:Archivo,sans-serif;font-weight:600;font-size:11.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-3);margin:0 0 12px}
+.lede{color:var(--ink-2);max-width:66ch;margin:0 0 24px;font-size:16px}
+.lede b{color:var(--ink);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.maprow{margin-bottom:22px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:14px;
+  padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.lg{display:flex;align-items:center;gap:7px}
+.sw{width:13px;height:13px;border-radius:50%;flex:none}
+.ramp{display:flex;gap:2px}.ramp i{width:17px;height:11px;border-radius:2px;display:block}
+.cols{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+h2{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--ink-3);font-size:13px;margin:0 0 16px}
+.bar-row{display:grid;grid-template-columns:132px 1fr 42px;align-items:center;gap:9px;margin-bottom:5px}
+.bar-name{font-size:12.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-name.on{color:var(--ink);font-weight:600}
+.bar-track{height:15px;background:var(--canvas);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px}
+.bar-val{font-size:12px;color:var(--ink-2);text-align:right}
+.dot-on{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--open);margin-right:5px;vertical-align:1px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding:9px 0;border-bottom:1px solid var(--line)}
+.stat:last-of-type{border-bottom:0}
+.stat .k{color:var(--ink-2);font-size:13.5px}
+.stat .v{font-family:Archivo,sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.v.accent{color:var(--open-ink)}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+th{text-align:left;font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-3);padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);color:var(--ink-2)}
+td:first-child{color:var(--ink)}
+tr.hi td{color:var(--ink);font-weight:600}
+.note{color:var(--ink-3);font-size:13px;margin-top:18px;max-width:78ch}
+.tip{position:fixed;pointer-events:none;opacity:0;transition:opacity .12s;z-index:9;
+  background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:8px 11px;
+  font-size:12.5px;color:var(--ink);box-shadow:0 5px 18px rgba(0,0,0,.18);max-width:230px}
+.tip b{font-family:Archivo,sans-serif;display:block;margin-bottom:3px;font-size:13px}
+.tip span{color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <p class="kicker">Supply Chain Modelling &middot; Network design</p>
+  <h1>Sixteen candidate plants. The optimiser opens three.</h1>
+  <p class="lede">Mixed-integer optimisation over Dell&rsquo;s real manufacturing sites and six demand
+  regions, minimising landed cost plus the fixed cost of keeping a site open.
+  <b>Not one of the four Chinese plants opens</b> &mdash; despite China contributing the largest
+  block of capacity in the dataset &mdash; because its landed-cost index carries the tariff.</p>
+
+  <div class="panel maprow">
+    <svg id="map" viewBox="-46 -34 1212 448" role="img"
+      aria-label="World map of sixteen candidate manufacturing sites and six demand regions, with shipment flows from the three opened sites."></svg>
+    <div class="legend">
+      <span class="lg"><span class="sw" style="background:var(--open)"></span>Opened plant</span>
+      <span class="lg"><span class="sw" style="background:var(--c3);opacity:.5"></span>Candidate, not opened</span>
+      <span class="lg"><span class="sw" style="background:var(--demand);border-radius:2px"></span>Demand region</span>
+      <span class="lg">Circle size = capacity</span>
+      <span class="lg">Landed-cost index
+        <span class="ramp"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i></span>
+        <span class="mono" style="color:var(--ink-3)">0.78 &rarr; 2.35</span></span>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="panel">
+      <h2>Why China never opens</h2>
+      <p class="sub">Landed-cost index by site, from <span class="mono">dell_factories.csv</span>. The index bundles
+      manufacturing cost, freight and destination tariff.</p>
+      <div id="bars"></div>
+    </div>
+
+    <div class="panel">
+      <h2>The solved network</h2>
+      <p class="sub">Excel Solver, Simplex LP with binary open/close variables.</p>
+      <div class="stat"><span class="k">Total cost</span><span class="v mono">$259,695k<span style="font-size:13px;color:var(--ink-3)">/qtr</span></span></div>
+      <div class="stat"><span class="k">Sites opened</span><span class="v accent">3 of 16</span></div>
+      <div class="stat"><span class="k">Chinese sites opened</span><span class="v accent">0 of 4</span></div>
+      <div class="stat"><span class="k">Demand served</span><span class="v mono">225k<span style="font-size:13px;color:var(--ink-3)"> units/qtr</span></span></div>
+
+      <h2 style="margin-top:22px">Tariff sensitivity</h2>
+      <p class="sub">The result holds across the plausible range. China re-enters only below roughly 20&ndash;25%.</p>
+      <table>
+        <thead><tr><th>China tariff</th><th>Sites</th><th>Chinese</th></tr></thead>
+        <tbody>
+          <tr><td>145% <span style="color:var(--ink-3)">(2025 peak)</span></td><td class="mono">3</td><td class="mono">0</td></tr>
+          <tr class="hi"><td>~45% <span style="color:var(--ink-3)">(verified 2026)</span></td><td class="mono">3</td><td class="mono">0</td></tr>
+          <tr><td>30%</td><td class="mono">3</td><td class="mono">0</td></tr>
+          <tr><td>20%</td><td class="mono">3</td><td class="mono">1</td></tr>
+          <tr><td>10%</td><td class="mono">3</td><td class="mono">2</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="note">Sites and capacities from <span class="mono">dell_factories.csv</span>; demand from
+  <span class="mono">dell_demand_regions.csv</span>, annual volumes divided by four. Fixed cost per open site
+  and the transport rate are assumed &mdash; see the assumptions register. Flow widths are proportional to
+  quarterly volume; EMEA is split between two plants because multi-sourcing is permitted.</p>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const DATA = {"sites":[{"n":"Dell Austin","c":"USA","lat":30.2672,"lon":-97.7431,"cap":120,"ix":1.0,"open":0,"ship":0.0},{"n":"Dell Franklin","c":"USA","lat":35.9251,"lon":-86.8689,"cap":80,"ix":1.0,"open":1,"ship":80.0},{"n":"Foxconn Juarez","c":"Mexico","lat":31.6904,"lon":-106.4245,"cap":220,"ix":0.78,"open":1,"ship":95.0},{"n":"Foxconn Guadalajara","c":"Mexico","lat":20.6597,"lon":-103.3496,"cap":160,"ix":0.8,"open":0,"ship":0.0},{"n":"Compal Kunshan","c":"China","lat":31.3856,"lon":120.9787,"cap":260,"ix":2.35,"open":0,"ship":0.0},{"n":"Wistron Chengdu","c":"China","lat":30.5728,"lon":104.0668,"cap":200,"ix":2.3,"open":0,"ship":0.0},{"n":"Foxconn Shenzhen","c":"China","lat":22.5431,"lon":114.0579,"cap":240,"ix":2.35,"open":0,"ship":0.0},{"n":"Quanta Shanghai","c":"China","lat":31.2304,"lon":121.4737,"cap":200,"ix":2.32,"open":0,"ship":0.0},{"n":"Compal Vinh Phuc","c":"Vietnam","lat":21.3609,"lon":105.5474,"cap":180,"ix":1.05,"open":1,"ship":50.0},{"n":"Foxconn Bac Giang","c":"Vietnam","lat":21.2731,"lon":106.1946,"cap":220,"ix":1.05,"open":0,"ship":0.0},{"n":"Wistron Ha Nam","c":"Vietnam","lat":20.5835,"lon":105.923,"cap":120,"ix":1.08,"open":0,"ship":0.0},{"n":"Celestica Laem Chabang","c":"Thailand","lat":13.0827,"lon":100.883,"cap":100,"ix":1.12,"open":0,"ship":0.0},{"n":"Inventec Taoyuan","c":"Taiwan","lat":24.9936,"lon":121.301,"cap":140,"ix":1.18,"open":0,"ship":0.0},{"n":"Wistron Kaohsiung","c":"Taiwan","lat":22.6273,"lon":120.3014,"cap":110,"ix":1.18,"open":0,"ship":0.0},{"n":"Flex Penang","c":"Malaysia","lat":5.4141,"lon":100.3288,"cap":160,"ix":1.15,"open":0,"ship":0.0},{"n":"Dell Sriperumbudur","c":"India","lat":12.9675,"lon":79.944,"cap":90,"ix":1.2,"open":0,"ship":0.0}],"regions":[{"n":"US East","lat":39.9526,"lon":-75.1652,"d":65.0},{"n":"US West","lat":34.0522,"lon":-118.2437,"d":45.0},{"n":"EMEA Central","lat":50.1109,"lon":8.6821,"d":50.0},{"n":"India NCR","lat":28.6139,"lon":77.209,"d":22.5},{"n":"APJ North","lat":35.6762,"lon":139.6903,"d":27.5},{"n":"LatAm","lat":-23.5505,"lon":-46.6333,"d":15.0}],"flows":[{"f":"Dell Franklin","t":"US East","v":65.0,"flat":35.9251,"flon":-86.8689,"tlat":39.9526,"tlon":-75.1652},{"f":"Dell Franklin","t":"EMEA Central","v":15.0,"flat":35.9251,"flon":-86.8689,"tlat":50.1109,"tlon":8.6821},{"f":"Foxconn Juarez","t":"US West","v":45.0,"flat":31.6904,"flon":-106.4245,"tlat":34.0522,"tlon":-118.2437},{"f":"Foxconn Juarez","t":"EMEA Central","v":35.0,"flat":31.6904,"flon":-106.4245,"tlat":50.1109,"tlon":8.6821},{"f":"Foxconn Juarez","t":"LatAm","v":15.0,"flat":31.6904,"flon":-106.4245,"tlat":-23.5505,"tlon":-46.6333},{"f":"Compal Vinh Phuc","t":"India NCR","v":22.5,"flat":21.3609,"flon":105.5474,"tlat":28.6139,"tlon":77.209},{"f":"Compal Vinh Phuc","t":"APJ North","v":27.5,"flat":21.3609,"flon":105.5474,"tlat":35.6762,"tlon":139.6903}]};
+const LON0=-130, LAT0=60, SC=4;
+const px = d => ({x:(d.lon-LON0)*SC, y:(LAT0-d.lat)*SC});
+const svg = document.getElementById('map');
+const NS='http://www.w3.org/2000/svg';
+const el=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);return n;};
+const tip=document.getElementById('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;
+  const r=tip.getBoundingClientRect();
+  let x=e.clientX+14, y=e.clientY-10;
+  if(x+r.width>innerWidth-8) x=e.clientX-r.width-14;
+  if(y+r.height>innerHeight-8) y=innerHeight-r.height-8;
+  tip.style.left=x+'px';tip.style.top=Math.max(8,y)+'px';}
+function hideTip(){tip.style.opacity=0;}
+
+const rampVars=['--c1','--c2','--c3','--c4','--c5'];
+const rampFor = ix => ix<0.9?0 : ix<1.1?1 : ix<1.3?2 : ix<2.0?3 : 4;
+const cssv = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+// ---------- graticule ----------
+const g=el('g',{});
+for(let lon=-120;lon<=150;lon+=30){const x=(lon-LON0)*SC;
+  g.appendChild(el('line',{x1:x,y1:0,x2:x,y2:380,stroke:'var(--grat)','stroke-width':1}));}
+for(let lat=-30;lat<=60;lat+=30){const y=(LAT0-lat)*SC;
+  g.appendChild(el('line',{x1:0,y1:y,x2:1120,y2:y,stroke:'var(--grat)','stroke-width':1}));}
+g.appendChild(el('rect',{x:0,y:0,width:1120,height:380,fill:'var(--canvas)',stroke:'var(--line)',
+  'stroke-width':1,rx:6}));
+g.firstChild&&g.insertBefore(g.lastChild,g.firstChild);
+svg.appendChild(g);
+// equator emphasis
+svg.appendChild(el('line',{x1:0,y1:(LAT0-0)*SC,x2:1120,y2:(LAT0-0)*SC,stroke:'var(--line)',
+  'stroke-width':1,'stroke-dasharray':'2 5'}));
+// continent-area labels — orientation without a basemap
+[['North America',150,52],['Europe',540,30],['Asia',900,60],['South America',330,300]]
+  .forEach(([t,x,y])=>{const n=el('text',{x:x,y:y,'text-anchor':'middle','font-size':12.5,
+    fill:'var(--ink-3)','letter-spacing':'.14em','font-family':'Archivo, sans-serif'});
+    n.textContent=t.toUpperCase();svg.appendChild(n);});
+
+// ---------- flows ----------
+const flowG=el('g',{});svg.appendChild(flowG);
+DATA.flows.forEach(f=>{
+  const a=px({lon:f.flon,lat:f.flat}), b=px({lon:f.tlon,lat:f.tlat});
+  const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+  const dx=b.x-a.x, dy=b.y-a.y, len=Math.hypot(dx,dy);
+  const cx=mx-dy*0.14, cy=my+dx*0.14;
+  const w=Math.max(1.6, Math.sqrt(f.v)*0.72);
+  const p=el('path',{d:`M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`,fill:'none',
+    stroke:'var(--open)','stroke-width':w,'stroke-opacity':.42,'stroke-linecap':'round'});
+  p.style.cursor='crosshair';
+  p.addEventListener('mousemove',e=>{p.setAttribute('stroke-opacity',.85);
+    showTip(e,`<b>${f.f} &rarr; ${f.t}</b><span class="mono">${f.v.toFixed(1)}k units / quarter</span>`);});
+  p.addEventListener('mouseleave',()=>{p.setAttribute('stroke-opacity',.42);hideTip();});
+  flowG.appendChild(p);
+});
+
+// ---------- demand regions ----------
+const regG=el('g',{});svg.appendChild(regG);
+DATA.regions.forEach(r=>{
+  const p=px(r), s=6+Math.sqrt(r.d)*1.15;
+  const n=el('rect',{x:p.x-s/2,y:p.y-s/2,width:s,height:s,rx:2,fill:'var(--demand)',
+    stroke:'var(--canvas)','stroke-width':2,transform:`rotate(45 ${p.x} ${p.y})`});
+  n.style.cursor='crosshair';
+  n.addEventListener('mousemove',e=>showTip(e,
+    `<b>${r.n}</b><span class="mono">demand ${r.d.toFixed(1)}k units / quarter</span>`));
+  n.addEventListener('mouseleave',hideTip);
+  regG.appendChild(n);
+  // side-anchor the two North American labels so they clear the opened plants beneath them
+  const side = r.n==='US West' ? 'end' : r.n==='US East' ? 'start' : null;
+  const lab=el('text',side
+    ? {x:side==='end'?p.x-s/2-8:p.x+s/2+8, y:p.y+4,'text-anchor':side,'font-size':12.5,
+       fill:'var(--ink-2)','font-family':'"Source Sans 3", sans-serif'}
+    : {x:p.x, y:p.y+s/2+15,'text-anchor':'middle','font-size':12.5,
+       fill:'var(--ink-2)','font-family':'"Source Sans 3", sans-serif'});
+  lab.textContent=r.n; regG.appendChild(lab);
+});
+
+// ---------- sites ----------
+const siteG=el('g',{});svg.appendChild(siteG);
+DATA.sites.forEach(s=>{
+  const p=px(s), rad=3.2+Math.sqrt(s.cap)*0.5;
+  const fill=cssv(rampVars[rampFor(s.ix)]);
+  if(s.open){
+    siteG.appendChild(el('circle',{cx:p.x,cy:p.y,r:rad+6,fill:'none',stroke:'var(--open)',
+      'stroke-width':2,'stroke-opacity':.55}));
+  }
+  const c=el('circle',{cx:p.x,cy:p.y,r:rad,fill:fill,
+    stroke:s.open?'var(--open)':'var(--canvas)','stroke-width':s.open?2.4:1.6,
+    'fill-opacity':s.open?1:.5});
+  c.style.cursor='crosshair';
+  c.addEventListener('mousemove',e=>{c.setAttribute('fill-opacity',1);
+    showTip(e,`<b>${s.n}</b><span class="mono">${s.c} &middot; index ${s.ix.toFixed(2)}<br>
+      capacity ${s.cap}k &middot; ${s.open?'ships '+s.ship.toFixed(0)+'k':'not opened'}</span>`);});
+  c.addEventListener('mouseleave',()=>{c.setAttribute('fill-opacity',s.open?1:.5);hideTip();});
+  siteG.appendChild(c);
+});
+// label only the three opened plants, so East Asia stays legible
+DATA.sites.filter(s=>s.open).forEach(s=>{
+  const p=px(s), rad=3.2+Math.sqrt(s.cap)*0.5;
+  const above = s.n!=='Foxconn Juarez';
+  const t=el('text',{x:p.x, y:above?p.y-rad-13:p.y+rad+19,'text-anchor':'middle','font-size':13,
+    fill:'var(--open-ink)','font-weight':600,'font-family':'Archivo, sans-serif'});
+  t.textContent=s.n; siteG.appendChild(t);
+});
+
+// ---------- ranked bars ----------
+const bars=document.getElementById('bars');
+const maxIx=Math.max(...DATA.sites.map(s=>s.ix));
+[...DATA.sites].sort((a,b)=>b.ix-a.ix).forEach(s=>{
+  const row=document.createElement('div');row.className='bar-row';
+  row.innerHTML=`<div class="bar-name${s.open?' on':''}">${s.open?'<span class="dot-on"></span>':''}${s.n}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${(s.ix/maxIx*100).toFixed(1)}%;
+      background:${s.open?'var(--open)':`var(${rampVars[rampFor(s.ix)]})`}"></div></div>
+    <div class="bar-val mono">${s.ix.toFixed(2)}</div>`;
+  row.title=`${s.n} — ${s.c}`;
+  bars.appendChild(row);
+});
+</script>

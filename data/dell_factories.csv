@@ -1,0 +1,17 @@
+name,type,country,city,latitude,longitude,capacity_k_units_qtr,landed_cost_index_NA
+Dell Austin,assembly,USA,Austin,30.2672,-97.7431,120,1.00
+Dell Franklin,fulfilment,USA,Franklin TN,35.9251,-86.8689,80,1.00
+Foxconn Juarez,ODM,Mexico,Ciudad Juarez,31.6904,-106.4245,220,0.78
+Foxconn Guadalajara,ODM,Mexico,Guadalajara,20.6597,-103.3496,160,0.80
+Compal Kunshan,ODM,China,Kunshan,31.3856,120.9787,260,2.35
+Wistron Chengdu,ODM,China,Chengdu,30.5728,104.0668,200,2.30
+Foxconn Shenzhen,ODM,China,Shenzhen,22.5431,114.0579,240,2.35
+Quanta Shanghai,ODM,China,Shanghai,31.2304,121.4737,200,2.32
+Compal Vinh Phuc,ODM,Vietnam,Vinh Phuc,21.3609,105.5474,180,1.05
+Foxconn Bac Giang,ODM,Vietnam,Bac Giang,21.2731,106.1946,220,1.05
+Wistron Ha Nam,ODM,Vietnam,Ha Nam,20.5835,105.9230,120,1.08
+Celestica Laem Chabang,ODM,Thailand,Laem Chabang,13.0827,100.8830,100,1.12
+Inventec Taoyuan,ODM,Taiwan,Taoyuan,24.9936,121.3010,140,1.18
+Wistron Kaohsiung,ODM,Taiwan,Kaohsiung,22.6273,120.3014,110,1.18
+Flex Penang,ODM,Malaysia,Penang,5.4141,100.3288,160,1.15
+Dell Sriperumbudur,assembly,India,Sriperumbudur,12.9675,79.9440,90,1.20
