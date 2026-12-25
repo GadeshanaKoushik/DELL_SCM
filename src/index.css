@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Newsreader", Georgia, Cambria, serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-dell-blue: #0076CE;
+}
+
+:root {
+  --bg: #F8F7F4;
+  --card-bg: #FFFFFF;
+  --ink: #17191C;
+  --ink-muted: #5F6368;
+  --ink-faint: #E2DFD8;
+  --accent: #0076CE;
+  --accent-soft: #EEF4F9;
+  --forest: #1A5336;
+  --amber: #B45309;
+  --crimson: #991B1B;
+  --map-ocean: #F1EFE9;
+  --map-land: #E6E3DB;
+  --map-border: #C8C4B8;
+  --chart-grid: #E2DFD8;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #111316;
+  --card-bg: #181B20;
+  --ink: #F1EFE9;
+  --ink-muted: #9FA3AA;
+  --ink-faint: #2A2E35;
+  --accent: #4DA8EE;
+  --accent-soft: #162332;
+  --forest: #34D399;
+  --amber: #FBBF24;
+  --crimson: #F87171;
+  --map-ocean: #0E1116;
+  --map-land: #1D222A;
+  --map-border: #333A46;
+  --chart-grid: #2A2E35;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Editorial Range Slider */
+input[type="range"].dell-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  border-radius: 0;
+  background: var(--ink-faint);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].dell-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--ink);
+  border: 2px solid var(--card-bg);
+  box-shadow: 0 0 0 1px var(--ink);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+input[type="range"].dell-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  background: var(--accent);
+}
+
+input[type="range"].dell-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--ink);
+  border: 2px solid var(--card-bg);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+input[type="range"].dell-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 0 1px var(--accent);
+}
+
+/* Editorial card surface utility */
+.editorial-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--ink-faint);
+  border-top: 3px solid var(--ink);
+}
+
+.editorial-card-accented {
+  background-color: var(--card-bg);
+  border: 1px solid var(--ink-faint);
+  border-top: 3px solid var(--accent);
+}
+
+.editorial-mini-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--ink-faint);
+  border-top: 2px solid var(--ink);
+}
+
+.editorial-btn {
+  border: 1px solid var(--ink-faint);
+  background-color: var(--card-bg);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  transition: all 140ms ease;
+}
+
+.editorial-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.editorial-btn-active {
+  border: 1px solid var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-mono);
+}
+
+@keyframes flowDash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow-arc-animated {
+  stroke-dasharray: 8 4;
+  animation: flowDash 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-arc-animated {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
