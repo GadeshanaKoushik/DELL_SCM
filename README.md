@@ -80,6 +80,4 @@ Deploy directly on **Vercel** or **Netlify** (framework preset: **Vite**; `vite.
 
 ---
 
-## Preview
 
-![Dell Global Network Map](standalone-visuals/Dell_network_map.png)
